@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>区块链最新资讯 · 2026-12-21</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans SC",sans-serif;
+  background:#0f1117;color:#e0e0e0;line-height:1.7}
+
+/* ── 布局 ── */
+.page-wrap{max-width:1120px;margin:0 auto;padding:24px 20px}
+header{text-align:center;padding:32px 0 24px;border-bottom:1px solid #23262f;position:relative}
+header h1{font-size:1.7em;color:#fff;font-weight:700;letter-spacing:.5px}
+header .subtitle{color:#888;font-size:.88em;margin-top:6px}
+header .gen-time{color:#555;font-size:.78em;margin-top:4px}
+.theme-toggle{position:absolute;top:32px;right:0;background:#23262f;color:#58a6ff;border:1px solid #30363d;padding:6px 16px;border-radius:8px;font-size:.82em;cursor:pointer;transition:all .2s;font-family:inherit}
+.theme-toggle:hover{background:#30363d;color:#79c0ff}
+.dashboard{display:grid;grid-template-columns:1fr 280px;gap:28px;margin-top:24px}
+.main-col{min-width:0}
+.sidebar{display:flex;flex-direction:column;gap:16px}
+
+/* ── 统计指标卡 ── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.stat-card{background:#161926;border:1px solid #23262f;border-radius:10px;padding:14px 12px;text-align:center}
+.stat-card .num{font-size:1.6em;color:#58a6ff;font-weight:700}
+.stat-card .label{font-size:.72em;color:#666;margin-top:2px}
+
+/* ── 编辑精选 · 头条大卡 ── */
+.hero-section{margin-bottom:28px}
+.hero-section h2{font-size:1.15em;color:#f1c40f;margin-bottom:16px}
+.hero-card{background:linear-gradient(135deg,#1a1d2e,#141722);border:1px solid #2a2d3e;
+  border-radius:10px;padding:16px 18px;margin-bottom:10px;display:flex;gap:14px;
+  transition:border-color .2s}
+.hero-card:hover{border-color:#f1c40f44}
+.hero-rank{min-width:32px;height:32px;background:#f1c40f;color:#111;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9em;margin-top:2px}
+.hero-body{flex:1;min-width:0}
+.hero-title a{color:#f0f0f0;text-decoration:none;font-weight:600;font-size:1em;line-height:1.5}
+.hero-title a:hover{color:#f1c40f}
+.hero-summary{font-size:.82em;color:#888;margin-top:6px;line-height:1.6;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hero-meta{font-size:.76em;color:#777;margin-top:6px}
+.rest-picks{background:#161926;border:1px solid #23262f;border-radius:10px;padding:14px 16px}
+.pick-item{display:flex;align-items:flex-start;padding:8px 0;
+  border-bottom:1px solid rgba(255,255,255,.04)}
+.pick-item:last-child{border-bottom:none}
+.pick-num{min-width:24px;height:24px;background:#f1c40f33;color:#f1c40f;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.78em;margin-top:2px}
+.pick-content{margin-left:10px;flex:1}
+.pick-title a{color:#c9d1d9;text-decoration:none;font-weight:500;font-size:.9em}
+.pick-title a:hover{color:#f1c40f}
+.pick-meta{font-size:.74em;color:#888;margin-top:2px}
+
+/* ── 筛选栏 ── */
+.filter-bar{margin-bottom:20px;padding:14px 16px;background:#161926;border:1px solid #23262f;border-radius:10px}
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filter-row + .filter-row{margin-top:10px;padding-top:10px;border-top:1px solid #23262f}
+.filter-label{font-size:.72em;color:#555;margin-right:2px;white-space:nowrap}
+.filter-sep{width:1px;height:16px;background:#2a2d3e;margin:0 4px;flex-shrink:0}
+.filter-btn{background:#1e2130;border:1px solid #2a2d3e;color:#999;padding:5px 14px;
+  border-radius:20px;font-size:.8em;cursor:pointer;transition:all .2s;font-family:inherit}
+.filter-btn:hover{border-color:#58a6ff;color:#c9d1d9}
+.filter-btn.active{background:var(--btn-color,#58a6ff);border-color:var(--btn-color,#58a6ff);
+  color:#fff;font-weight:600}
+.tag-btn{padding:4px 11px;font-size:.76em}
+.art-item.tag-hidden{display:none}
+
+/* ── 分类标签 ── */
+.cat-tag{display:inline-block;padding:1px 8px;border-radius:4px;color:#fff;font-size:.72em;
+  margin-right:6px;vertical-align:middle}
+.art-tag{display:inline-block;padding:1px 6px;border-radius:3px;font-size:.7em;margin-left:4px;
+  background:#2a2d3e;color:#8b949e;border:1px solid #363b4e}
+
+/* ── 分类区块 ── */
+.category-section{margin:0 0 24px;transition:opacity .3s}
+.category-section.hidden{display:none}
+.category-section h2{font-size:1.1em;color:#fff;display:flex;align-items:center;gap:8px}
+.cat-icon{font-size:1.15em}
+.cat-count{background:#23262f;color:#888;font-size:.7em;padding:2px 8px;border-radius:10px}
+.cat-border{height:2px;margin:8px 0 14px;border-top:2px solid;opacity:.35}
+.art-item{padding:10px 0;border-bottom:1px solid #1e2130}
+.art-item:last-child{border-bottom:none}
+.art-title{font-size:.92em}
+.art-title a{color:#c9d1d9;text-decoration:none}
+.art-title a:hover{color:#58a6ff}
+.art-meta{font-size:.74em;color:#666;margin-top:3px}
+.art-summary{font-size:.8em;color:#888;margin-top:6px;padding:8px 12px;
+  background:#131620;border-left:3px solid #2a2d3e;border-radius:4px}
+
+/* ── 侧边栏 ── */
+.sidebar-card{background:#161926;border:1px solid #23262f;border-radius:10px;padding:16px}
+.sidebar-title{font-size:.88em;color:#fff;font-weight:600;margin-bottom:12px}
+.funding-card .funding-amount{font-size:1.8em;color:#2ecc71;font-weight:800;text-align:center;margin:4px 0}
+.funding-card .funding-detail{font-size:.85em;margin-top:4px}
+.funding-card .funding-detail a{color:#c9d1d9;text-decoration:none}
+.funding-card .funding-detail a:hover{color:#2ecc71}
+.funding-card .funding-meta{color:#666;font-size:.76em;margin-top:4px;text-align:center}
+.cat-nav-item{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;
+  color:#c9d1d9;text-decoration:none;font-size:.84em;border-radius:6px;transition:background .15s;cursor:pointer}
+.cat-nav-item:hover{background:#1e2130}
+.cat-nav-item span{color:#666;font-size:.85em}
+
+/* ── 页脚 ── */
+footer{text-align:center;padding:24px 0;color:#444;font-size:.75em;border-top:1px solid #1e2130;margin-top:32px}
+footer a{color:#58a6ff;text-decoration:none}
+
+/* ── 浅色主题 ── */
+body.light{background:#f5f6fa;color:#2d3436}
+body.light header{border-bottom-color:#e0e0e0}
+body.light header h1{color:#1a1a2e}
+body.light header .subtitle{color:#636e72}
+body.light header .gen-time{color:#999}
+body.light .theme-toggle{background:#eef2f7;color:#2d6cdf;border-color:#d0d7de}
+body.light .theme-toggle:hover{background:#dde4ed;color:#1a56b8}
+body.light .stat-card{background:#fff;border-color:#e0e0e0}
+body.light .stat-card .num{color:#2d6cdf}
+body.light .stat-card .label{color:#999}
+body.light .hero-section h2{color:#e67e22}
+body.light .hero-card{background:linear-gradient(135deg,#fff,#fafbfc);border-color:#e0e0e0}
+body.light .hero-card:hover{border-color:#e67e2244}
+body.light .hero-title a{color:#2d3436}
+body.light .hero-title a:hover{color:#e67e22}
+body.light .hero-summary{color:#636e72}
+body.light .hero-meta{color:#999}
+body.light .rest-picks{background:#fff;border-color:#e0e0e0}
+body.light .pick-item{border-bottom-color:rgba(0,0,0,.06)}
+body.light .pick-title a{color:#2d3436}
+body.light .pick-title a:hover{color:#e67e22}
+body.light .pick-meta{color:#999}
+body.light .filter-bar{background:#fff;border-color:#e0e0e0}
+body.light .filter-btn{background:#f0f2f5;border-color:#d0d7de;color:#666}
+body.light .filter-btn:hover{border-color:#2d6cdf;color:#2d3436}
+body.light .art-tag{background:#eef2f7;color:#636e72;border-color:#d0d7de}
+body.light .category-section h2{color:#1a1a2e}
+body.light .cat-count{background:#eef2f7;color:#636e72}
+body.light .art-item{border-bottom-color:#eee}
+body.light .art-title a{color:#2d3436}
+body.light .art-title a:hover{color:#2d6cdf}
+body.light .art-meta{color:#999}
+body.light .art-summary{background:#f8f9fa;color:#636e72;border-left-color:#d0d7de}
+body.light .sidebar-card{background:#fff;border-color:#e0e0e0}
+body.light .sidebar-title{color:#1a1a2e}
+body.light .funding-card .funding-detail a{color:#2d3436}
+body.light .funding-card .funding-meta{color:#999}
+body.light .cat-nav-item{color:#2d3436}
+body.light .cat-nav-item:hover{background:#f0f2f5}
+body.light .cat-nav-item span{color:#999}
+body.light footer{color:#999;border-top-color:#e0e0e0}
+body.light footer a{color:#2d6cdf}
+
+/* ── 响应式 ── */
+@media(max-width:860px){
+  .dashboard{grid-template-columns:1fr;}
+  .sidebar{flex-direction:row;flex-wrap:wrap;}
+  .sidebar-card{flex:1;min-width:200px;}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px){
+  .page-wrap{padding:12px}
+  header h1{font-size:1.3em}
+  .theme-toggle{position:static;display:block;margin:12px auto 0;width:fit-content}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .filter-bar{gap:6px;padding:10px}
+  .hero-card{flex-direction:column;gap:8px}
+  .sidebar{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="page-wrap">
+<header>
+  <h1>📦 区块链最新资讯</h1>
+  <div class="subtitle">政策法规 · 技术解读 · 市场动态 · 深度报告</div>
+  <div class="gen-time">生成时间：2026-12-21 00:02 · 数据范围：最近 7 天</div>
+  <button class="theme-toggle" id="theme-toggle">☀️ 浅色</button>
+</header>
+
+<div class="stats-row">
+  <div class="stat-card"><div class="num">58</div><div class="label">精选条目</div></div>
+  <div class="stat-card"><div class="num">1740</div><div class="label">原始抓取</div></div>
+  <div class="stat-card"><div class="num">1682</div><div class="label">过滤噪声</div></div>
+  <div class="stat-card"><div class="num">10</div><div class="label">编辑精选</div></div>
+</div>
+
+<section class="hero-section">
+  <h2>⭐ 编辑精选（本周最值得关注）</h2>
+  <div class="hero-card">
+  <div class="hero-rank">1</div>
+  <div class="hero-body">
+    <div class="hero-title"><a href="https://www.techflowpost.com/article/36244/protos-do-kwon-phone-prison" target="_blank" rel="noopener">2026.12.17坐牢还能玩手机？Do Kwon 的 15 年刑期差点被写成 10 年狱中视频显示 Do Kwon 可使用智能手机；法院文件曾把他的 15 年刑期误写成 10 年，现已纠正。稳定币SEC韩国TerraUSTLUNA算法稳定币犯罪2026.12.17稳定币SEC韩国TerraUSTLUNA算法稳定币犯罪</a></div>
+    
+    <div class="hero-meta"><span class="cat-tag" style="background:#e74c3c">政策法规</span> 深潮TechFlow · 2026-12-17 <span class="art-tag">稳定币</span><span class="art-tag">美国</span><span class="art-tag">韩国</span></div>
+  </div>
+</div>
+<div class="hero-card">
+  <div class="hero-rank">2</div>
+  <div class="hero-body">
+    <div class="hero-title"><a href="https://www.panewslab.com/zh/articles/01a27cc1-8aae-74a0-96e5-9ac1223abb5b" target="_blank" rel="noopener">美FDIC主席与参议员Hagerty拟修订《GENIUS法案》，明确稳定币发行银行倒闭处置规则</a></div>
+    
+    <div class="hero-meta"><span class="cat-tag" style="background:#e74c3c">政策法规</span> PANews · 2026-12-16 <span class="art-tag">稳定币</span><span class="art-tag">美国</span></div>
+  </div>
+</div>
+<div class="hero-card">
+  <div class="hero-rank">3</div>
+  <div class="hero-body">
+    <div class="hero-title"><a href="https://www.panewslab.com/zh/articles/01a279cd-5306-71cb-8763-2a8d9a3f1c35" target="_blank" rel="noopener">英国央行发布系统性英镑稳定币最终政策声明与实务守则，维持单款产品400亿英镑临时发行上限；发行方须将至少30%支持资产存于央行，至多70%配置短期英国国债，全额赎回通常须24小时内完成，配套指引预计2027年推进。</a></div>
+    
+    <div class="hero-meta"><span class="cat-tag" style="background:#e74c3c">政策法规</span> PANews · 2026-12-15 <span class="art-tag">稳定币</span><span class="art-tag">欧洲</span></div>
+  </div>
+</div>
+<div class="hero-card">
+  <div class="hero-rank">4</div>
+  <div class="hero-body">
+    <div class="hero-title"><a href="https://www.odaily.news/zh-CN/newsflash/546813" target="_blank" rel="noopener">OCC启动GENIUS法案支付稳定币许可申请，现有发行商可申请临时豁免</a></div>
+    
+    <div class="hero-meta"><span class="cat-tag" style="background:#e74c3c">政策法规</span> Odaily星球日报 · 2026-12-14 <span class="art-tag">稳定币</span><span class="art-tag">美国</span></div>
+  </div>
+</div>
+<div class="hero-card">
+  <div class="hero-rank">5</div>
+  <div class="hero-body">
+    <div class="hero-title"><a href="https://www.techflowpost.com/article/36236/zerokn0wledge-hl-40" target="_blank" rel="noopener">2026.12.1640 万枚沉睡比特币异动背后：早期巨鲸并未大举抛售，究竟是谁在卖？40 万枚沉睡 BTC 异动并非早期巨鲸大举抛售，多为托管迁移或量子迁移。比特币稳定币ETF钱包巨鲸抛售2026.12.16比特币稳定币ETF钱包巨鲸抛售</a></div>
+    
+    <div class="hero-meta"><span class="cat-tag" style="background:#e74c3c">政策法规</span> 深潮TechFlow · 2026-12-16 <span class="art-tag">稳定币</span></div>
+  </div>
+</div>
+<div class="hero-card">
+  <div class="hero-rank">6</div>
+  <div class="hero-body">
+    <div class="hero-title"><a href="https://www.panewslab.com/zh/articles/01a2895c-6e08-76c7-ad42-228087787461" target="_blank" rel="noopener">DeFi总锁仓量较1月高点下跌53%，比特币较历史高点低64%，但截至12月15日的30天全行业协议收入达4.669亿美元，近90天收入环比增长23.9%。文章梳理2027年九大DeFi趋势，涵盖代币化RWA、稳定币支付、永续合约与期权、消费级应用、借贷、加密×AI、隐私及后量子安全。</a></div>
+    
+    <div class="hero-meta"><span class="cat-tag" style="background:#e74c3c">政策法规</span> PANews · 2026-12-19 <span class="art-tag">稳定币</span><span class="art-tag">AI</span></div>
+  </div>
+</div>
+<div class="hero-card">
+  <div class="hero-rank">7</div>
+  <div class="hero-body">
+    <div class="hero-title"><a href="https://www.panewslab.com/zh/articles/01a286aa-09b2-7474-ab4b-434b3bcea1bf" target="_blank" rel="noopener">CZ否认出售20亿美元USD1稳定币：不长期持有稳定币，早已换成其他资产</a></div>
+    
+    <div class="hero-meta"><span class="cat-tag" style="background:#e74c3c">政策法规</span> PANews · 2026-12-18 <span class="art-tag">稳定币</span></div>
+  </div>
+</div>
+<div class="hero-card">
+  <div class="hero-rank">8</div>
+  <div class="hero-body">
+    <div class="hero-title"><a href="https://www.panewslab.com/zh/articles/01a28330-63fb-7434-9b54-d22cad6ee522" target="_blank" rel="noopener">据CNBC分析，截至12月8日，特朗普家族三大核心加密资产今年账面财富蒸发近40亿美元，从约45亿降至5.4亿美元，跌88%。WLFI代币跌破1美分，USD1稳定币一度脱锚，特朗普媒体集团举债还债。</a></div>
+    
+    <div class="hero-meta"><span class="cat-tag" style="background:#e74c3c">政策法规</span> PANews · 2026-12-17 <span class="art-tag">稳定币</span><span class="art-tag">美国</span></div>
+  </div>
+</div>
+<div class="hero-card">
+  <div class="hero-rank">9</div>
+  <div class="hero-body">
+    <div class="hero-title"><a href="https://www.techflowpost.com/article/36239/defi-lending-resilience-mathpocalypse-aave-morpho-sparklend-liquidations-december-2026" target="_blank" rel="noopener">2026.12.16三天清算 7.59 亿美元，坏账仅 0.29 美元：DeFi 如何扛住这轮暴跌？三天清算 7.59 亿美元仅留 0.29 美元坏账，DeFi 借贷协议稳健扛住暴跌。稳定币ETH预言机市场清算抵押2026.12.16稳定币ETH预言机市场清算抵押</a></div>
+    
+    <div class="hero-meta"><span class="cat-tag" style="background:#e74c3c">政策法规</span> 深潮TechFlow · 2026-12-16 <span class="art-tag">稳定币</span></div>
+  </div>
+</div>
+<div class="hero-card">
+  <div class="hero-rank">10</div>
+  <div class="hero-body">
+    <div class="hero-title"><a href="https://www.panewslab.com/zh/articles/01a27eaa-95f9-7781-97c2-a98ac78578ab" target="_blank" rel="noopener">2027 年 RWA 十五条预测：总规模破 1000 亿美元、稳定币超 4000 亿美元、代币化股票钱包破 2000 万，并预警周末踩踏清算与信贷违约，称以太坊或失去公链第一。</a></div>
+    
+    <div class="hero-meta"><span class="cat-tag" style="background:#e74c3c">政策法规</span> PANews · 2026-12-16 <span class="art-tag">稳定币</span></div>
+  </div>
+</div>
+
+</section>
+
+<div class="dashboard">
+<div class="main-col">
+  <div class="filter-bar">
+    <div class="filter-row">
+<button class="filter-btn active" data-filter="all">全部</button>
+<button class="filter-btn" data-filter="政策法规" style="--btn-color:#e74c3c">📜 政策法规</button>
+<button class="filter-btn" data-filter="技术解读" style="--btn-color:#9b59b6">⚙️ 技术解读</button>
+<button class="filter-btn" data-filter="深度文章" style="--btn-color:#2ecc71">📝 深度文章</button>
+<button class="filter-btn" data-filter="行业报告" style="--btn-color:#3498db">📊 行业报告</button>
+<button class="filter-btn" data-filter="市场动态" style="--btn-color:#f39c12">📡 市场动态</button>
+</div>
+<div class="filter-row">
+<span class="filter-label">🏷️ 主题</span>
+<button class="filter-btn tag-btn" data-tag="稳定币" style="--btn-color:#e67e22">稳定币</button>
+<button class="filter-btn tag-btn" data-tag="AI" style="--btn-color:#6c5ce7">AI</button>
+<span class="filter-sep"></span>
+<span class="filter-label">🌍 地区</span>
+<button class="filter-btn tag-btn" data-tag="美国" style="--btn-color:#3d5a80">美国</button>
+<button class="filter-btn tag-btn" data-tag="日本" style="--btn-color:#bc4749">日本</button>
+<button class="filter-btn tag-btn" data-tag="韩国" style="--btn-color:#4361ee">韩国</button>
+<button class="filter-btn tag-btn" data-tag="欧洲" style="--btn-color:#457b9d">欧洲</button>
+</div>
+  </div>
+  <section class="category-section" data-cat="政策法规">
+  <h2><span class="cat-icon">📜</span> 政策法规 <span class="cat-count">15</span></h2>
+  <div class="cat-border" style="border-color:#e74c3c"></div>
+  <div class="art-item" data-tags="稳定币,AI">
+  <div class="art-title">1. <a href="https://www.panewslab.com/zh/articles/01a2895c-6e08-76c7-ad42-228087787461" target="_blank" rel="noopener">DeFi总锁仓量较1月高点下跌53%，比特币较历史高点低64%，但截至12月15日的30天全行业协议收入达4.669亿美元，近90天收入环比增长23.9%。文章梳理2027年九大DeFi趋势，涵盖代币化RWA、稳定币支付、永续合约与期权、消费级应用、借贷、加密×AI、隐私及后量子安全。</a></div>
+  <div class="art-meta">PANews · 2026-12-19 <span class="art-tag">稳定币</span><span class="art-tag">AI</span></div>
+  
+</div>
+<div class="art-item" data-tags="稳定币,AI">
+  <div class="art-title">2. <a href="https://www.panewslab.com/zh/articles/01a288a2-1d92-75d3-9d95-84e6b1a54578" target="_blank" rel="noopener">Coinbase宣布转型为面向AI时代的智能体金融公司，币安、OKX、Kraken等交易所也加速跳出加密交易边界，向覆盖多元资产与金融服务的All Finance平台演进。这场转型的背后，既有加密市场增长放缓、业务模式亟待突破的现实压力，也有稳定币、RWA与AI Agent等叙事催生的金融扩张野心。</a></div>
+  <div class="art-meta">PANews · 2026-12-18 <span class="art-tag">稳定币</span><span class="art-tag">AI</span></div>
+  
+</div>
+<div class="art-item" data-tags="稳定币,AI">
+  <div class="art-title">3. <a href="https://www.techflowpost.com/article/36262/coinbase-agentic-finance-company" target="_blank" rel="noopener">2026.12.18Coinbase 撕掉了“纯加密”标签靠人点手机买币赚不动了，它转向给机器开户。原创稳定币CoinbaseBasex402USDC加密交易所人工智能AI Agent2026.12.18原创稳定币CoinbaseBasex402USDC加密交易所人工智能AI Agent</a></div>
+  <div class="art-meta">深潮TechFlow · 2026-12-18 <span class="art-tag">稳定币</span><span class="art-tag">AI</span></div>
+  
+</div>
+<div class="art-item" data-tags="稳定币">
+  <div class="art-title">4. <a href="https://www.panewslab.com/zh/articles/01a286aa-09b2-7474-ab4b-434b3bcea1bf" target="_blank" rel="noopener">CZ否认出售20亿美元USD1稳定币：不长期持有稳定币，早已换成其他资产</a></div>
+  <div class="art-meta">PANews · 2026-12-18 <span class="art-tag">稳定币</span></div>
+  
+</div>
+<div class="art-item" data-tags="稳定币,美国">
+  <div class="art-title">5. <a href="https://www.techflowpost.com/article/36254/how-regulation-changed-digital-asset" target="_blank" rel="noopener">2026.12.17全球加密监管迎来转折，2027 年谁将掌握链上金融的资金入口？监管明朗化重塑加密资金入口格局，合规机构正加速主导 2027 年链上金融。稳定币美国监管金融加密资金2026.12.17稳定币美国监管金融加密资金</a></div>
+  <div class="art-meta">深潮TechFlow · 2026-12-17 <span class="art-tag">稳定币</span><span class="art-tag">美国</span></div>
+  
+</div>
+<div class="art-item" data-tags="稳定币,美国,韩国">
+  <div class="art-title">6. <a href="https://www.techflowpost.com/article/36244/protos-do-kwon-phone-prison" target="_blank" rel="noopener">2026.12.17坐牢还能玩手机？Do Kwon 的 15 年刑期差点被写成 10 年狱中视频显示 Do Kwon 可使用智能手机；法院文件曾把他的 15 年刑期误写成 10 年，现已纠正。稳定币SEC韩国TerraUSTLUNA算法稳定币犯罪2026.12.17稳定币SEC韩国TerraUSTLUNA算法稳定币犯罪</a></div>
+  <div class="art-meta">深潮TechFlow · 2026-12-17 <span class="art-tag">稳定币</span><span class="art-tag">美国</span><span class="art-tag">韩国</span></div>
+  
+</div>
+<div class="art-item" data-tags="稳定币,美国">
+  <div class="art-title">7. <a href="https://www.panewslab.com/zh/articles/01a28330-63fb-7434-9b54-d22cad6ee522" target="_blank" rel="noopener">据CNBC分析，截至12月8日，特朗普家族三大核心加密资产今年账面财富蒸发近40亿美元，从约45亿降至5.4亿美元，跌88%。WLFI代币跌破1美分，USD1稳定币一度脱锚，特朗普媒体集团举债还债。</a></div>
+  <div class="art-meta">PANews · 2026-12-17 <span class="art-tag">稳定币</span><span class="art-tag">美国</span></div>
+  
+</div>
+<div class="art-item" data-tags="稳定币">
+  <div class="art-title">8. <a href="https://www.techflowpost.com/article/36236/zerokn0wledge-hl-40" target="_blank" rel="noopener">2026.12.1640 万枚沉睡比特币异动背后：早期巨鲸并未大举抛售，究竟是谁在卖？40 万枚沉睡 BTC 异动并非早期巨鲸大举抛售，多为托管迁移或量子迁移。比特币稳定币ETF钱包巨鲸抛售2026.12.16比特币稳定币ETF钱包巨鲸抛售</a></div>
+  <div class="art-meta">深潮TechFlow · 2026-12-16 <span class="art-tag">稳定币</span></div>
+  
+</div>
+<div class="art-item" data-tags="稳定币">
+  <div class="art-title">9. <a href="https://www.techflowpost.com/article/36239/defi-lending-resilience-mathpocalypse-aave-morpho-sparklend-liquidations-december-2026" target="_blank" rel="noopener">2026.12.16三天清算 7.59 亿美元，坏账仅 0.29 美元：DeFi 如何扛住这轮暴跌？三天清算 7.59 亿美元仅留 0.29 美元坏账，DeFi 借贷协议稳健扛住暴跌。稳定币ETH预言机市场清算抵押2026.12.16稳定币ETH预言机市场清算抵押</a></div>
+  <div class="art-meta">深潮TechFlow · 2026-12-16 <span class="art-tag">稳定币</span></div>
+  
+</div>
+<div class="art-item" data-tags="稳定币">
+  <div class="art-title">10. <a href="https://www.panewslab.com/zh/articles/01a27eaa-95f9-7781-97c2-a98ac78578ab" target="_blank" rel="noopener">2027 年 RWA 十五条预测：总规模破 1000 亿美元、稳定币超 4000 亿美元、代币化股票钱包破 2000 万，并预警周末踩踏清算与信贷违约，称以太坊或失去公链第一。</a></div>
+  <div class="art-meta">PANews · 2026-12-16 <span class="art-tag">稳定币</span></div>
+  
+</div>
+<div class="art-item" data-tags="稳定币,美国">
+  <div class="art-title">11. <a href="https://www.panewslab.com/zh/articles/01a27cc1-8aae-74a0-96e5-9ac1223abb5b" target="_blank" rel="noopener">美FDIC主席与参议员Hagerty拟修订《GENIUS法案》，明确稳定币发行银行倒闭处置规则</a></div>
+  <div class="art-meta">PANews · 2026-12-16 <span class="art-tag">稳定币</span><span class="art-tag">美国</span></div>
+  
+</div>
+<div class="art-item" data-tags="稳定币,欧洲">
+  <div class="art-title">12. <a href="https://www.panewslab.com/zh/articles/01a279cd-5306-71cb-8763-2a8d9a3f1c35" target="_blank" rel="noopener">英国央行发布系统性英镑稳定币最终政策声明与实务守则，维持单款产品400亿英镑临时发行上限；发行方须将至少30%支持资产存于央行，至多70%配置短期英国国债，全额赎回通常须24小时内完成，配套指引预计2027年推进。</a></div>
+  <div class="art-meta">PANews · 2026-12-15 <span class="art-tag">稳定币</span><span class="art-tag">欧洲</span></div>
+  
+</div>
+<div class="art-item" data-tags="稳定币,日本">
+  <div class="art-title">13. <a href="https://www.panewslab.com/zh/articles/01a27909-1140-71e1-86d7-ece14f55d65f" target="_blank" rel="noopener">日本金融厅拟将部分信托型稳定币纳入“旅行规则”监管</a></div>
+  <div class="art-meta">PANews · 2026-12-15 <span class="art-tag">稳定币</span><span class="art-tag">日本</span></div>
+  
+</div>
+<div class="art-item" data-tags="稳定币,美国">
+  <div class="art-title">14. <a href="https://www.odaily.news/zh-CN/newsflash/546813" target="_blank" rel="noopener">OCC启动GENIUS法案支付稳定币许可申请，现有发行商可申请临时豁免</a></div>
+  <div class="art-meta">Odaily星球日报 · 2026-12-14 <span class="art-tag">稳定币</span><span class="art-tag">美国</span></div>
+  
+</div>
+<div class="art-item" data-tags="稳定币">
+  <div class="art-title">15. <a href="https://www.techflowpost.com/article/36169/popdex-130k-usdt-100x-fee-reward-2m-distributed-3months" target="_blank" rel="noopener">2026.12.14单人 13 万 U、手续费 100 倍回报，PopDEX 三个月已向交易员发放超 200 万 USDT发的是 USDT 现金，不是积分，也不是未来代币的预期。稳定币DEXUSDT2026.12.14稳定币DEXUSDT</a></div>
+  <div class="art-meta">深潮TechFlow · 2026-12-14 <span class="art-tag">稳定币</span></div>
+  
+</div>
+
+</section>
+<section class="category-section" data-cat="技术解读">
+  <h2><span class="cat-icon">⚙️</span> 技术解读 <span class="cat-count">15</span></h2>
+  <div class="cat-border" style="border-color:#9b59b6"></div>
+  <div class="art-item" data-tags="">
+  <div class="art-title">1. <a href="https://www.panewslab.com/zh/articles/01a27c53-3aa5-72df-93df-12914a8e8b05" target="_blank" rel="noopener">比特币后量子签名方案SHRINCS正式获得BIP-363编号</a></div>
+  <div class="art-meta">PANews · 2026-12-16 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">2. <a href="https://www.panewslab.com/zh/articles/01a28e7f-fe3c-7136-a633-cf25fedb5f83" target="_blank" rel="noopener">Shielded CSV已在比特币主网上线，支持隐私批量支付与后量子证明</a></div>
+  <div class="art-meta">PANews · 2026-12-19 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">3. <a href="https://www.panewslab.com/zh/articles/01a2770e-0180-7043-8400-79d944a5b6bb" target="_blank" rel="noopener">PANews 12月15日消息，比特币开发者dr-orlovsky提出名为Golditree的模块化软分叉方案，旨在增强比特币密码学安全性、简化Taproot部分设计，并通过一次部署引入多项共识规则修复。该方案包含6项新的BIP草案，并计划与现有BIP-54共识清理提案一同部署。</a></div>
+  <div class="art-meta">PANews · 2026-12-15 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">4. <a href="https://www.techflowpost.com/newsletter/150017/zksync-cfeeeee1c879b7b63634" target="_blank" rel="noopener">ZKsync 通过治理提案，协议升级将不再须代币持有人事先批准</a></div>
+  <div class="art-meta">深潮TechFlow · 2026-12-16 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">5. <a href="https://www.panewslab.com/zh/articles/01a29402-9eb3-70f3-b998-bdd4baf10f1c" target="_blank" rel="noopener">Michael Saylor：中本聪时代21,954个公开公钥的地址无一被破解，比特币无需急于引入抗量子密码</a></div>
+  <div class="art-meta">PANews · 2026-12-20 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">6. <a href="https://www.panewslab.com/zh/articles/01a290cf-5707-71d0-accc-79620ff3e0f8" target="_blank" rel="noopener">Canton Network已在主网启用抗量子ML-DSA-65签名机制</a></div>
+  <div class="art-meta">PANews · 2026-12-20 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">7. <a href="https://www.panewslab.com/zh/articles/01a288a0-8d60-755a-8932-ae821571bb1a" target="_blank" rel="noopener">一周精选丨以太坊进入抗量子战时模式，AI重构产业链、加密寒冬仍在加深</a></div>
+  <div class="art-meta">PANews · 2026-12-19 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">8. <a href="https://www.odaily.news/zh-CN/newsflash/548235" target="_blank" rel="noopener">Zcash主网激活抗量子透明地址，Avalanche测试Quill抗量子签名方案</a></div>
+  <div class="art-meta">Odaily星球日报 · 2026-12-17 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">9. <a href="https://www.techflowpost.com/article/36243/bitcoin-falls-gold-rises" target="_blank" rel="noopener">2026.12.17比特币跌倒，黄金吃饱？量子计算威胁正撕裂比特币"数字黄金"叙事，这将成为实物黄金需求的长期支撑。比特币ETF黄金加密货币量子计算花旗数字黄金2026.12.17比特币ETF黄金加密货币量子计算花旗数字黄金</a></div>
+  <div class="art-meta">深潮TechFlow · 2026-12-17 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">10. <a href="https://www.panewslab.com/zh/articles/01a28333-1367-708b-b0ee-70a50720089a" target="_blank" rel="noopener">20条公链的抗量子竞赛，谁跑在最前面？</a></div>
+  <div class="art-meta">PANews · 2026-12-17 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">11. <a href="https://www.panewslab.com/zh/articles/01a28173-1dc0-7106-9ab7-51f85ef8429b" target="_blank" rel="noopener">Solana开发者提出后量子最终性验证方案，拟为Alpenglow共识增加第二套验证机制</a></div>
+  <div class="art-meta">PANews · 2026-12-17 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">12. <a href="https://www.panewslab.com/zh/articles/01a27eb0-2444-7293-8c56-49a9501b1ade" target="_blank" rel="noopener">以太坊基金会12月15日召开首次抗量子社区会议，聚焦后量子账户设计与三项核心EIP，并披露已选定leanSPHINCS签名方案，目标2027年一季度上线Hegotá主网升级。</a></div>
+  <div class="art-meta">PANews · 2026-12-16 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">13. <a href="https://www.odaily.news/zh-CN/post/5214458" target="_blank" rel="noopener">X Layer抗量子落地背后：安全升级考验的不只是算法</a></div>
+  <div class="art-meta">Odaily星球日报 · 2026-12-16 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">14. <a href="https://www.odaily.news/zh-CN/post/5214464" target="_blank" rel="noopener">以太坊基金会首次抗量子大会：老账户如何“原地升级”，还有哪些暗礁？</a></div>
+  <div class="art-meta">Odaily星球日报 · 2026-12-16 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">15. <a href="https://www.odaily.news/zh-CN/post/5214445" target="_blank" rel="noopener">对话CertiK创始人：抗量子是币圈下一个“大忽悠”叙事吗？</a></div>
+  <div class="art-meta">Odaily星球日报 · 2026-12-15 </div>
+  
+</div>
+
+</section>
+<section class="category-section" data-cat="深度文章">
+  <h2><span class="cat-icon">📝</span> 深度文章 <span class="cat-count">4</span></h2>
+  <div class="cat-border" style="border-color:#2ecc71"></div>
+  <div class="art-item" data-tags="AI">
+  <div class="art-title">1. <a href="https://www.bankless.com/read/news/eigen-labs-pivots-to-ai-and-proposes-ending-eigen-inflation" target="_blank" rel="noopener">2dEigen Labs Pivots to AI and Proposes Ending EIGEN Inflation</a></div>
+  <div class="art-meta">Bankless · 2026-12-20 <span class="art-tag">AI</span></div>
+  
+</div>
+<div class="art-item" data-tags="美国">
+  <div class="art-title">2. <a href="https://bankless.com/cdn-cgi/l/email-protection#5320233c3d203c21201331323d383f3620207d303c3e" target="_blank" rel="noopener">Advertise With Us</a></div>
+  <div class="art-meta">Bankless · 2026-12-20 <span class="art-tag">美国</span></div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">3. <a href="https://unchainedcrypto.com/is-your-bitcoins-public-key-exposed/" target="_blank" rel="noopener">Is Your Bitcoin’s Public Key Exposed?</a></div>
+  <div class="art-meta">Unchained · 2026-12-18 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">4. <a href="https://www.bankless.com/read/news/strategy-admits-it-overissued-strc" target="_blank" rel="noopener">2dStrategy Admits It Overissued STRC</a></div>
+  <div class="art-meta">Bankless · 2026-12-18 </div>
+  
+</div>
+
+</section>
+<section class="category-section" data-cat="行业报告">
+  <h2><span class="cat-icon">📊</span> 行业报告 <span class="cat-count">3</span></h2>
+  <div class="cat-border" style="border-color:#3498db"></div>
+  <div class="art-item" data-tags="">
+  <div class="art-title">1. <a href="https://research.glassnode.com/btc-market-pulse-week-51-2026/" target="_blank" rel="noopener">BTC Market Pulse: Week 51</a></div>
+  <div class="art-meta">Glassnode Insights · 2026-12-14 </div>
+  <div class="art-summary">Bitcoin trades near $47k on Monday as the market steadies after the crash. ETF inflows return, but leverage stays thin, capital keeps leaving the network and most supply still sits at a loss.</div>
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">2. <a href="https://delphidigital.io/markets" target="_blank" rel="noopener">Inside Markets8/ 100A clearer view of the cycle.Follow liquidity, growth, inflation and positioning in one place.See the market outlook</a></div>
+  <div class="art-meta">Delphi Digital · 2026-12-19 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">3. <a href="https://research.glassnode.com/the-week-onchain-week-50-2026/" target="_blank" rel="noopener">The Price of Money</a></div>
+  <div class="art-meta">Glassnode Insights · 2026-12-15 </div>
+  <div class="art-summary">The Fed is still raising rates, and the dollar is testing the top of its four-year downtrend. Stocks are already falling, from chips to banks. For Bitcoin, that makes a retest of the crash low a real risk.</div>
+</div>
+
+</section>
+<section class="category-section" data-cat="市场动态">
+  <h2><span class="cat-icon">📡</span> 市场动态 <span class="cat-count">20</span></h2>
+  <div class="cat-border" style="border-color:#f39c12"></div>
+  <div class="art-item" data-tags="">
+  <div class="art-title">1. <a href="https://www.techflowpost.com/article/36252/turtles-quarterly-revenue-passed" target="_blank" rel="noopener">2026.12.17熊市单季营收突破百万美元，Turtle 如何把流动性做成一门生意？熊市单季营收破百万美元，Turtle 借流动性撮合跑通 DeFi 商业模式。代币链上美元熊市项目Turtle2026.12.17代币链上美元熊市项目Turtle</a></div>
+  <div class="art-meta">深潮TechFlow · 2026-12-17 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">2. <a href="https://www.odaily.news/zh-CN/post/5214407" target="_blank" rel="noopener">熊市重塑后的DeFi：2026年谁在赚钱，2027年机会在哪？</a></div>
+  <div class="art-meta">Odaily星球日报 · 2026-12-16 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">3. <a href="https://www.panewslab.com/zh/articles/01a292fa-7ce2-757a-bf93-2a4741bc8840" target="_blank" rel="noopener">Metis：曾遭未授权增发25975枚METIS，跨链桥仍存缺口</a></div>
+  <div class="art-meta">PANews · 2026-12-20 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">4. <a href="https://www.odaily.news/zh-CN/newsflash/549111" target="_blank" rel="noopener">微软将关键产品和服务的后量子密码迁移目标提前至2027年底</a></div>
+  <div class="art-meta">Odaily星球日报 · 2026-12-20 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">5. <a href="https://www.panewslab.com/zh/articles/01a29245-88a0-75d9-a5e4-409950d5c61d" target="_blank" rel="noopener">Aave、Morpho 等主要借贷协议需据此重新评估自身的权限设计。</a></div>
+  <div class="art-meta">PANews · 2026-12-20 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">6. <a href="https://www.theblockbeats.info/flash/383774" target="_blank" rel="noopener">山寨币悄然酝酿反弹行情？DeFi、AI主题山寨币今晨持续拉升</a></div>
+  <div class="art-meta">律动BlockBeats · 2026-12-20 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">7. <a href="https://www.theblockbeats.info/flash/383364" target="_blank" rel="noopener">熊市中交易员是如何赚钱的？五组数据看懂套利技巧</a></div>
+  <div class="art-meta">律动BlockBeats · 2026-12-19 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">8. <a href="https://www.odaily.news/zh-CN/newsflash/548994" target="_blank" rel="noopener">Hyperliquid限制截至2026年12月17日与KuCoin发生资金往来的钱包访问前端</a></div>
+  <div class="art-meta">Odaily星球日报 · 2026-12-19 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">9. <a href="https://www.panewslab.com/zh/articles/01a28e34-5b1b-756d-b110-48188f4f8855" target="_blank" rel="noopener">VanEck对比特币未来12个月持谨慎乐观态度，后量子密码学进展成关键变量</a></div>
+  <div class="art-meta">PANews · 2026-12-19 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">10. <a href="https://www.panewslab.com/zh/articles/01a28dc8-7f1e-74f4-b699-20daaafb6a45" target="_blank" rel="noopener">Ink Foundation 公布 INK 代币经济学：总量固定 10 亿枚，生态 50%、网络 37%、团队 10%、公开发售 3%，计划 2027 年一季度 TGE 并放弃 L2 治理。但其 TVL 约 6.94 亿美元主要靠 USDe 循环贷与 Nado 刷量，日链上费用仅 518 美元。</a></div>
+  <div class="art-meta">PANews · 2026-12-19 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">11. <a href="https://www.theblockbeats.info/flash/383747" target="_blank" rel="noopener">a16z crypto推出后量子证明系统Binary Jolt，笔记本CPU每秒可证明500万至2500万个RISC-V周期</a></div>
+  <div class="art-meta">律动BlockBeats · 2026-12-19 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">12. <a href="https://www.theblockbeats.info/flash/383761" target="_blank" rel="noopener">本周加密资金流向：三条线索透露场内资金新信号</a></div>
+  <div class="art-meta">律动BlockBeats · 2026-12-19 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">13. <a href="https://www.theblockbeats.info/flash/383763" target="_blank" rel="noopener">分析：12月17日恐慌出清较为彻底，或构成阶段性底部观察条件</a></div>
+  <div class="art-meta">律动BlockBeats · 2026-12-19 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">14. <a href="https://www.odaily.news/zh-CN/post/5214501" target="_blank" rel="noopener">Hyperliquid布局后量子时代，是否预示新一轮上涨？</a></div>
+  <div class="art-meta">Odaily星球日报 · 2026-12-19 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">15. <a href="https://www.panewslab.com/zh/articles/01a28d57-9b2d-76c7-8373-0d166879626d" target="_blank" rel="noopener">PANews 12月19日消息，据 Onchain Lens 监测，Chainlink 团队 11 小时前从其非流通供应钱包向 Coinbase 存入 400 万枚 LINK，价值 3096 万美元，疑似用于出售。该钱包仍持有 2540 万枚 LINK，价值 2.03 亿美元。</a></div>
+  <div class="art-meta">PANews · 2026-12-19 </div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">16. <a href="https://www.theblockbeats.info/flash/383741" target="_blank" rel="noopener">某钱包过去一小时从Tornado Cash接收896枚ETH，价值约141万美元</a></div>
+  <div class="art-meta">律动BlockBeats · 2026-12-19 </div>
+  
+</div>
+<div class="art-item" data-tags="AI">
+  <div class="art-title">17. <a href="https://www.panewslab.com/zh/articles/01a28955-6e9a-701f-aa5b-b07101d26b2a" target="_blank" rel="noopener">Four Pillars、OAK Research与Castle Labs联合发布报告展望2027年，给出12个加密预测：HYPE将成表现最佳的前20大资产，AI智能体或首次独立完成重大黑客攻击，以太坊或成首个实现后量子的主链，期权有望接棒永续爆发。</a></div>
+  <div class="art-meta">PANews · 2026-12-19 <span class="art-tag">AI</span></div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">18. <a href="https://www.panewslab.com/zh/articles/01a28ba8-8a47-7473-a98d-76ded7bf6f10" target="_blank" rel="noopener">Web3Auth更新Keplr恢复计划，受影响用户可提交钱包地址</a></div>
+  <div class="art-meta">PANews · 2026-12-19 </div>
+  
+</div>
+<div class="art-item" data-tags="AI">
+  <div class="art-title">19. <a href="https://www.theblockbeats.info/flash/383712" target="_blank" rel="noopener">微信疑似连夜升级马赛克算法，GPT-6.3Astra已无法破解打码内容</a></div>
+  <div class="art-meta">律动BlockBeats · 2026-12-19 <span class="art-tag">AI</span></div>
+  
+</div>
+<div class="art-item" data-tags="">
+  <div class="art-title">20. <a href="https://www.theblockbeats.info/flash/383707" target="_blank" rel="noopener">比特币近两日反弹逾11%，美股强势回暖、量子危机风险降温及空头挤压共同推动</a></div>
+  <div class="art-meta">律动BlockBeats · 2026-12-19 </div>
+  
+</div>
+
+</section>
+
+</div>
+
+<aside class="sidebar">
+  <div class="sidebar-card funding-card">
+  <div class="sidebar-title">💰 当周最大投融资</div>
+  <div class="funding-amount">$236.0B</div>
+  <div class="funding-detail"><a href="https://www.panewslab.com/zh/articles/01a27ef5-c166-71e4-ba91-c400fddaebe4" target="_blank" rel="noopener">数据分析及人工智能软件公司Databricks完成40亿美元战略融资，投后估值2360亿美元，较8月上涨24%，由TPG领投。公司第三季度年化营收运行率超80亿美元，并宣布推出将开源的Unity Ontology。</a></div>
+  <div class="funding-meta">PANews</div>
+</div>
+  <div class="sidebar-card">
+    <div class="sidebar-title">📂 分类概览</div>
+    <a href="#" class="cat-nav-item" data-target="政策法规" style="border-left:3px solid #e74c3c">📜 政策法规 <span>15</span></a>
+<a href="#" class="cat-nav-item" data-target="技术解读" style="border-left:3px solid #9b59b6">⚙️ 技术解读 <span>15</span></a>
+<a href="#" class="cat-nav-item" data-target="深度文章" style="border-left:3px solid #2ecc71">📝 深度文章 <span>4</span></a>
+<a href="#" class="cat-nav-item" data-target="行业报告" style="border-left:3px solid #3498db">📊 行业报告 <span>3</span></a>
+<a href="#" class="cat-nav-item" data-target="市场动态" style="border-left:3px solid #f39c12">📡 市场动态 <span>20</span></a>
+
+  </div>
+  <div class="sidebar-card">
+    <div class="sidebar-title">🔗 快速链接</div>
+    <a class="cat-nav-item" href="all.html">📚 全量信息汇总</a>
+    <a class="cat-nav-item" href="archive.html">📁 历史资讯</a>
+  </div>
+</aside>
+</div>
+
+<footer>区块链最新资讯 · <a href="all.html">全量信息汇总</a></footer>
+</div>
+
+<script>
+// ── 筛选逻辑 ──
+(function(){
+  let activeCat = 'all', activeTag = null;
+  function applyFilters() {
+    document.querySelectorAll('.category-section').forEach(sec => {
+      sec.classList.toggle('hidden', activeCat !== 'all' && sec.dataset.cat !== activeCat);
+    });
+    document.querySelectorAll('.art-item').forEach(item => {
+      const tags = item.dataset.tags ? item.dataset.tags.split(',') : [];
+      item.classList.toggle('tag-hidden', !!activeTag && !tags.includes(activeTag));
+    });
+    document.querySelectorAll('.category-section:not(.hidden)').forEach(sec => {
+      if (activeTag && !sec.querySelector('.art-item:not(.tag-hidden)')) sec.classList.add('hidden');
+    });
+  }
+  document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.dataset.filter;
+      applyFilters();
+    });
+  });
+  document.querySelectorAll('.filter-btn[data-tag]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const wasActive = btn.classList.contains('active');
+      document.querySelectorAll('.filter-btn[data-tag]').forEach(b => b.classList.remove('active'));
+      activeTag = wasActive ? null : btn.dataset.tag;
+      if (!wasActive) btn.classList.add('active');
+      applyFilters();
+    });
+  });
+  document.querySelectorAll('.cat-nav-item[data-target]').forEach(nav => {
+    nav.addEventListener('click', e => {
+      e.preventDefault();
+      const target = nav.dataset.target;
+      document.querySelectorAll('.filter-btn[data-filter]').forEach(b => {
+        b.classList.toggle('active', b.dataset.filter === target);
+      });
+      activeCat = target;
+      applyFilters();
+      document.querySelector('.filter-bar').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+})();
+// 主题切换
+(function(){
+  const btn = document.getElementById('theme-toggle');
+  if (localStorage.getItem('theme') === 'light') {
+    document.body.classList.add('light');
+    btn.textContent = '🌙 深色';
+  }
+  btn.addEventListener('click', () => {
+    document.body.classList.toggle('light');
+    const isLight = document.body.classList.contains('light');
+    btn.textContent = isLight ? '🌙 深色' : '☀️ 浅色';
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  });
+})();
+</script>
+</body>
+</html>
